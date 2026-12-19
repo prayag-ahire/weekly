@@ -1,0 +1,46 @@
+---
+import "../styles/global.css";
+
+const title = "Weekly — On-demand technology and growth partner";
+const description =
+  "Weekly is an on-demand technology and growth partner that solves business problems, builds technology and automates work, paid week by week.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top">Weekly</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#philosophy">Philosophy</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span class="brand">Weekly</span>
+        <!-- Replace the placeholder URLs and email below with your real LinkedIn, X and contact address. -->
+        <ul>
+          <li><a href="https://www.linkedin.com/in/your-handle" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://x.com/your-handle" rel="noopener">X / Twitter</a></li>
+          <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

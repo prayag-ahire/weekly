@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly — On-demand technology and growth partner</title>
+  <meta name="description" content="Weekly is an on-demand technology and growth partner that solves business problems, builds technology and automates work, paid week by week.">
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --text: #161514;
+      --muted: #5c5955;
+      --line: #e4e0d6;
+      --accent: #7a5f3a;
+      --max: 1040px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 0.75em;
+      letter-spacing: -0.01em;
+    }
+
+    h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+    h3 { font-size: 1.15rem; font-family: inherit; font-weight: 600; letter-spacing: 0; }
+
+    p { margin: 0 0 1em; }
+
+    a { color: inherit; }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+
+    .eyebrow {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 40rem; }
+
+    /* Header */
+    .site-header {
+      padding: 1.25rem 0;
+    }
+
+    .site-header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav {
+      display: none;
+      gap: 1.75rem;
+    }
+
+    .nav a {
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .nav a:hover { color: var(--text); }
+
+    /* Buttons */
+    .button {
+      display: inline-block;
+      padding: 0.9rem 1.5rem;
+      background: var(--text);
+      color: var(--bg);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-align: center;
+    }
+
+    .button:hover { background: #2b2a28; }
+
+    /* Hero */
+    .hero { padding: 5rem 0 6rem; border-top: 0; }
+
+    .hero h1 { max-width: 16ch; }
+
+    .hero .lead { margin-bottom: 2.25rem; }
+
+    .hero-note {
+      margin-top: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Services grid */
+    .grid {
+      list-style: none;
+      padding: 0;
+      margin: 3rem 0 0;
+      display: grid;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .grid li {
+      background: var(--surface);
+      padding: 1.5rem;
+    }
+
+    .grid p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Steps */
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 3rem 0 0;
+      display: grid;
+      gap: 2.25rem;
+      counter-reset: step;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 0.5rem 1rem;
+    }
+
+    .step-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.6rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .steps p {
+      grid-column: 2;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .steps h3 { margin: 0; }
+
+    /* Philosophy */
+    .philosophy blockquote {
+      margin: 2.5rem 0 0;
+      padding: 0;
+      border: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.4rem, 3.4vw, 2rem);
+      line-height: 1.35;
+      max-width: 34ch;
+    }
+
+    .philosophy .body {
+      margin-top: 2rem;
+      display: grid;
+      gap: 1.25rem;
+      max-width: 40rem;
+    }
+
+    .philosophy .body p { margin: 0; color: var(--muted); }
+
+    .model {
+      margin-top: 2.5rem;
+      padding: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      max-width: 40rem;
+    }
+
+    .model ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .model li + li { margin-top: 0.4rem; }
+
+    /* Reviews */
+    .reviews {
+      list-style: none;
+      padding: 0;
+      margin: 3rem 0 0;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .reviews li {
+      background: var(--surface);
+      border: 1px dashed #cfc8b9;
+      border-radius: 4px;
+      padding: 1.75rem;
+    }
+
+    .reviews p { color: var(--muted); margin: 0; }
+
+    .reviews .by {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .placeholder-note {
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Feedback form */
+    .feedback form {
+      margin-top: 2.5rem;
+      display: grid;
+      gap: 1.25rem;
+      max-width: 40rem;
+    }
+
+    .field { display: grid; gap: 0.4rem; }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid #cfc8b9;
+      border-radius: 4px;
+      padding: 0.75rem 0.9rem;
+      width: 100%;
+    }
+
+    .field textarea { min-height: 8rem; resize: vertical; }
+
+    .feedback .button {
+      justify-self: start;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    /* Final CTA */
+    .final { text-align: left; }
+
+    .final h2 { max-width: 20ch; }
+
+    .final .button { margin-top: 1rem; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .site-footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-footer .brand { color: var(--text); }
+
+    .site-footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .site-footer a { color: var(--muted); }
+    .site-footer a:hover { color: var(--text); }
+
+    /* Larger screens */
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews { grid-template-columns: repeat(3, 1fr); }
+      .steps { grid-template-columns: 1fr; }
+      .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    }
+
+    @media (min-width: 900px) {
+      .nav { display: flex; }
+      .grid { grid-template-columns: repeat(4, 1fr); }
+      .steps { grid-template-columns: repeat(5, 1fr); gap: 2rem; }
+      .steps li { grid-template-columns: 1fr; gap: 0.75rem; }
+      .steps p { grid-column: auto; }
+      section { padding: 6rem 0; }
+      .hero { padding: 7rem 0 8rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top">Weekly</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">On-demand technology and growth partner</span>
+        <h1>Your business needs a problem solver, not another vendor.</h1>
+        <p class="lead">I help businesses grow by solving problems, building technology, automating work, and finding new opportunities. Think of me as your on-demand technology and growth partner.</p>
+        <a class="button" href="#contact">Let's Talk About Your Business</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <span class="eyebrow">What I can help with</span>
+        <h2>Practical help across the parts of your business that matter.</h2>
+        <ul class="grid">
+          <li>
+            <h3>Website and mobile application development</h3>
+            <p>Fast, clean sites and apps built around how you sell.</p>
+          </li>
+          <li>
+            <h3>AI automation and workflow optimization</h3>
+            <p>Cut repetitive work so your team can focus on what matters.</p>
+          </li>
+          <li>
+            <h3>SEO and organic growth</h3>
+            <p>Get found by the customers already searching for you.</p>
+          </li>
+          <li>
+            <h3>Digital marketing and online presence</h3>
+            <p>Clear messaging and channels that bring in real enquiries.</p>
+          </li>
+          <li>
+            <h3>Business research and competitor analysis</h3>
+            <p>Know where you stand and where the gaps are.</p>
+          </li>
+          <li>
+            <h3>Process automation and operational improvements</h3>
+            <p>Fewer manual steps, lower costs, fewer mistakes.</p>
+          </li>
+          <li>
+            <h3>Technical consulting and product development</h3>
+            <p>Honest advice on what to build, and building it.</p>
+          </li>
+          <li>
+            <h3>Finding and solving business-specific problems</h3>
+            <p>I look at your business, find what is slowing it down, and fix it.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="wrap">
+        <span class="eyebrow">How it works</span>
+        <h2>Five steps, no surprises.</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Understand</h3>
+            <p>We discuss your business, challenges, and growth opportunities.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Agree</h3>
+            <p>We decide what to work on and agree on a weekly price.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Execute</h3>
+            <p>I start working on your business.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Pay weekly</h3>
+            <p>After the first week, you pay the agreed amount. Payments continue weekly.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">5</span>
+            <h3>Continue or stop</h3>
+            <p>If you are happy with the work, we continue. If not, we part ways without long-term commitments.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="philosophy" class="philosophy">
+      <div class="wrap">
+        <span class="eyebrow">Philosophy</span>
+        <blockquote>
+          <p>Your business growth is my priority.</p>
+        </blockquote>
+        <div class="body">
+          <p>I want to help you make more money, save time, reduce costs, and operate better. When your business grows, our partnership becomes more valuable.</p>
+          <p>I don't want to sell unnecessary services or charge for things that don't create value.</p>
+        </div>
+        <div class="model">
+          <h3>How the partnership works</h3>
+          <ul>
+            <li>You pay a weekly amount we agree on, starting after the first week.</li>
+            <li>No long-term commitment. If it is not working, we part ways.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback" class="feedback">
+      <div class="wrap">
+        <span class="eyebrow">Feedback</span>
+        <h2>Tell me what you think.</h2>
+        <p class="lead">Feedback on this site or on working together is welcome.</p>
+        <form action="mailto:hello@example.com" method="post" enctype="text/plain">
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="business">Business</label>
+              <input id="business" name="business" type="text" autocomplete="organization">
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="button" type="submit">Send feedback</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="final">
+      <div class="wrap">
+        <h2>Let's talk about your business.</h2>
+        <a class="button" href="mailto:hello@example.com">Let's Talk About Your Business</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="brand">Weekly</span>
+      <!-- Replace the placeholder URLs and email below with your real LinkedIn, X and contact address. -->
+      <ul>
+        <li><a href="https://www.linkedin.com/in/your-handle" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://x.com/your-handle" rel="noopener">X / Twitter</a></li>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
